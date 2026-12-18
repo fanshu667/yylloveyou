@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040409" />
+  <meta name="description" content="给一雨落的圣诞贺卡：一树由星星与爱心点亮的圣诞树，一本藏着 520 天回忆的星光相册，一场带星锁谜题的寻礼小游戏，以及一卷属于我们的胶片结尾。" />
+  <title>给一雨落的圣诞贺卡 · 星光相册与寻礼小游戏</title>
+  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="album.css?v=24" />
+  <link rel="stylesheet" href="game.css?v=24" />
+  <link rel="stylesheet" href="game-puzzle.css?v=24" />
+  <link rel="stylesheet" href="film.css?v=24" />
+  <link rel="stylesheet" href="ui.css?v=24" />
+  <link rel="stylesheet" href="game-notebook.css?v=24" />
+  <link rel="stylesheet" href="game-ui-scale.css?v=24" />
+  <link rel="stylesheet" href="story.css?v=24" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- ================= 第一幕：贺卡 ================= -->
+    <section class="scene scene--intro" id="intro" aria-labelledby="introTitle">
+      <p class="intro__side intro__side--left" aria-hidden="true">SINCE THE DAY WE MET · 12 / 25</p>
+      <p class="intro__side intro__side--right" aria-hidden="true">ALL THE STARS ARE FOR YOU</p>
+
+      <div class="intro__stage">
+        <p class="intro__kicker">
+          <span class="kicker-line"></span>
+          <span>A LITTLE CHRISTMAS WISH</span>
+          <span class="kicker-line"></span>
+        </p>
+
+        <button class="card" id="openCard" type="button" aria-label="打开给一雨落的圣诞贺卡">
+          <span class="card__frame" aria-hidden="true"></span>
+          <span class="card__shine" aria-hidden="true"></span>
+          <span class="card__snow" id="cardSnow" aria-hidden="true"></span>
+          <span class="card__sparkles" id="cardSparkles" aria-hidden="true"></span>
+          <span class="card__ghost" aria-hidden="true">25</span>
+
+          <span class="card__inside">
+            <span class="card__topline">
+              <span>✦</span>
+              <span>MERRY &amp; BRIGHT</span>
+              <span>✦</span>
+            </span>
+
+            <span class="card__crest" aria-hidden="true">
+              <svg viewBox="0 0 120 120" role="presentation">
+                <defs>
+                  <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff3d3" />
+                    <stop offset=".45" stop-color="#e8bd79" />
+                    <stop offset="1" stop-color="#a9773c" />
+                  </linearGradient>
+                  <radialGradient id="crestGlow">
+                    <stop offset="0" stop-color="#ff9ed6" stop-opacity=".62" />
+                    <stop offset="1" stop-color="#ff9ed6" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="60" cy="60" r="50" fill="url(#crestGlow)" opacity=".7" />
+                <circle cx="60" cy="60" r="45" fill="none" stroke="url(#crestGold)" stroke-width=".8" stroke-dasharray="1 7" opacity=".7" />
+                <circle cx="60" cy="60" r="36" fill="none" stroke="#ffb3dd" stroke-width=".55" stroke-dasharray="2 9" opacity=".4" />
+                <path d="M60 16c2.2 24 8.8 30.8 33 35-24.2 4.2-30.8 11-33 35-2.2-24-8.8-30.8-33-35 24.2-4.2 30.8-11 33-35Z" fill="url(#crestGold)" />
+                <path d="M60 38c1.1 10.5 4.4 13.9 15 15.5-10.6 1.6-13.9 5-15 15.5-1.1-10.5-4.4-13.9-15-15.5 10.6-1.6 13.9-5 15-15.5Z" fill="#fffaf0" opacity=".95" />
+                <path d="M60 49.5c4.2-5.3 12.8-2.3 12.8 4.2 0 5.9-7.7 10.4-12.8 15.4-5.1-5-12.8-9.5-12.8-15.4 0-6.5 8.6-9.5 12.8-4.2Z" fill="#ff8ecb" opacity=".92" />
+                <g fill="#ffe9b7">
+                  <circle cx="60" cy="9" r="1.6" />
+                  <circle cx="104" cy="47" r="1.2" />
+                  <circle cx="93" cy="99" r="1.5" />
+                  <circle cx="27" cy="99" r="1.1" />
+                  <circle cx="16" cy="47" r="1.4" />
+                </g>
+              </svg>
+            </span>
+
+            <span class="card__to">TO&nbsp;&nbsp;一雨落</span>
+            <span class="card__title" id="introTitle">Merry<br /><em>Christmas</em></span>
+            <span class="card__note">愿这一夜所有的星光，<br />都落在你的眼睛里。</span>
+            <span class="card__signature">— 爱你的老公 —</span>
+
+            <span class="card__open">
+              <span class="card__open-star">✦</span>
+              <span>轻触开启</span>
+              <span class="card__open-star">✦</span>
+            </span>
+          </span>
+        </button>
+
+        <p class="intro__hint">
+          <span class="intro__hint-star">✦</span>
+          <span>轻触贺卡，拆开这份只属于你的礼物</span>
+          <span class="intro__hint-star">✦</span>
+        </p>
+      </div>
+
+      <span class="intro__corner intro__corner--tl" aria-hidden="true">✦</span>
+      <span class="intro__corner intro__corner--tr" aria-hidden="true">✦</span>
+      <span class="intro__corner intro__corner--bl" aria-hidden="true">✦</span>
+      <span class="intro__corner intro__corner--br" aria-hidden="true">✦</span>
+    </section>
+
+    <!-- ================= 第二幕：圣诞树 ================= -->
+    <section class="scene scene--tree" id="treeScene" aria-hidden="true" aria-labelledby="treeTitle">
+      <header class="tree-header">
+        <p class="tree-header__kicker">
+          <span class="kicker-line"></span>
+          <span>25 · DECEMBER</span>
+          <span class="kicker-line"></span>
+        </p>
+        <h1 id="treeTitle">Merry Christmas</h1>
+        <p class="tree-header__sub">这一树的星光，都是为你亮的。</p>
+      </header>
+
+      <div class="guide-layer" id="guideLayer" aria-hidden="true">
+        <div class="guide-caption" id="guideCaption">
+          <span class="guide-caption__spark">✦</span>
+          <span class="guide-caption__text">顺着这缕粉色星光<br />去看看你的圣诞树</span>
+          <span class="guide-caption__swoosh"></span>
+        </div>
+
+        <svg class="guide-svg" id="guideSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="guideGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffc7e7" />
+              <stop offset=".38" stop-color="#ff8fce" />
+              <stop offset=".72" stop-color="#ff6fbb" />
+              <stop offset="1" stop-color="#ffd0ea" />
+            </linearGradient>
+            <mask id="guideMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <path id="guideMaskPath" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+            </mask>
+          </defs>
+          <g mask="url(#guideMask)">
+            <path class="guide-path guide-path--glow" id="guidePathGlow" fill="none" />
+            <path class="guide-path guide-path--line" id="guidePath" fill="none" />
+          </g>
+        </svg>
+
+        <div class="guide-particles" id="guideParticles"></div>
+        <span class="guide-end" id="guideEnd">✦</span>
+      </div>
+
+      <div class="tree-stage" id="treeStage">
+        <div class="tree-halo" aria-hidden="true"></div>
+        <div class="tree-orbit tree-orbit--one" aria-hidden="true"></div>
+        <div class="tree-orbit tree-orbit--two" aria-hidden="true"></div>
+        <canvas id="treeCanvas" aria-hidden="true"></canvas>
+
+        <div class="love-message" id="loveMessage">
+          <span class="love-message__eyebrow">
+            <span>✦</span>
+            <span>MY FOREVER CHRISTMAS WISH</span>
+            <span>✦</span>
+          </span>
+          <span class="love-message__name">一雨落</span>
+          <span class="love-message__love" aria-label="我爱你">
+            <span>我</span><span>爱</span><span>你</span>
+          </span>
+          <span class="love-message__note">以后的每一个圣诞，都想陪你一起过。</span>
+          <span class="love-message__hearts" id="loveHearts" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="memory-stars" id="memoryStars" aria-label="一雨落的相册、小游戏与胶片结尾入口">
+        <button class="memory-star memory-star--top" id="memoryStarTop" type="button" data-open-album aria-label="打开一雨落的星光相册">
+          <span class="memory-star__ring" aria-hidden="true"></span>
+          <span class="memory-star__halo" aria-hidden="true"></span>
+          <span class="memory-star__shape" aria-hidden="true"></span>
+          <span class="memory-star__hint">✦ 打开相册 ✦</span>
+        </button>
+        <button class="memory-star memory-star--side memory-star--left" type="button" data-open-album aria-label="打开一雨落的星光相册">
+          <span class="memory-star__halo" aria-hidden="true"></span>
+          <span class="memory-star__shape" aria-hidden="true"></span>
+          <span class="memory-star__hint">相册</span>
+        </button>
+        <button class="memory-star memory-star--side memory-star--right" type="button" data-open-album aria-label="打开一雨落的星光相册">
+          <span class="memory-star__halo" aria-hidden="true"></span>
+          <span class="memory-star__shape" aria-hidden="true"></span>
+          <span class="memory-star__hint">相册</span>
+        </button>
+        <button class="memory-star memory-star--game" id="memoryStarGame" type="button" data-open-game aria-label="进入小星的圣诞寻礼小游戏">
+          <span class="memory-star__ring" aria-hidden="true"></span>
+          <span class="memory-star__halo" aria-hidden="true"></span>
+          <span class="memory-star__shape" aria-hidden="true"></span>
+          <span class="memory-star__hint">✦ 寻找礼物 ✦</span>
+        </button>
+        <button class="memory-star memory-star--film" id="memoryStarFilm" type="button" data-open-film aria-label="播放我们的故事胶片结尾">
+          <span class="memory-star__ring" aria-hidden="true"></span>
+          <span class="memory-star__halo" aria-hidden="true"></span>
+          <span class="memory-star__shape" aria-hidden="true"></span>
+          <span class="memory-star__hint">✦ 故事胶片 ✦</span>
+        </button>
+      </div>
+
+      <footer class="tree-footer">
+        <p class="tree-footer__credit">FOR 一雨落 · WITH LOVE</p>
+        <p class="tree-footer__hint"><span>✦</span> 拖动圣诞树 · 让它为你旋转</p>
+        <div class="tree-footer__actions">
+          <button class="ghost-btn" id="replayGuide" type="button"><span>✦</span> 重播星光</button>
+          <button class="ghost-btn" id="backToCard" type="button"><span>↺</span> 重看贺卡</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================= 第三幕：星光相册 ================= -->
+    <section class="scene scene--album" id="albumScene" aria-hidden="true" aria-labelledby="albumTitle">
+      <header class="album-header">
+        <p class="album-header__kicker">
+          <span class="kicker-line"></span>
+          <span>OUR STARRY ALBUM</span>
+          <span class="kicker-line"></span>
+        </p>
+        <h2 id="albumTitle">一雨落 · 星光相册</h2>
+        <p class="album-header__sub">从第 1 天，到第 520 天</p>
+      </header>
+
+      <button class="album-close" id="albumClose" type="button">
+        <span aria-hidden="true">←</span>
+        <span>回到圣诞树</span>
+      </button>
+
+      <div class="album-stage" id="albumStage">
+        <div class="album-book" id="albumBook">
+          <div class="album-page" id="albumPage"></div>
+
+          <div class="album-cover" id="albumCover">
+            <span class="album-cover__frame" aria-hidden="true"></span>
+            <span class="album-cover__corner album-cover__corner--tl" aria-hidden="true">✦</span>
+            <span class="album-cover__corner album-cover__corner--tr" aria-hidden="true">✦</span>
+            <span class="album-cover__corner album-cover__corner--bl" aria-hidden="true">✦</span>
+            <span class="album-cover__corner album-cover__corner--br" aria-hidden="true">✦</span>
+
+            <span class="album-cover__over">A LITTLE BOOK OF US</span>
+            <span class="album-cover__to">TO&nbsp;&nbsp;一雨落</span>
+
+            <span class="album-cover__medallion" aria-hidden="true">
+              <span class="album-cover__star-shape"></span>
+              <span class="album-cover__heart">♥</span>
+            </span>
+
+            <h3>一雨落</h3>
+            <p class="album-cover__sub">我们的星星相册</p>
+            <p class="album-cover__days">DAY 01&nbsp;&nbsp;—&nbsp;&nbsp;DAY 520</p>
+
+            <button class="album-cover__open" id="albumCoverOpen" type="button">
+              <span aria-hidden="true">✦</span>
+              <span>翻开相册</span>
+              <span aria-hidden="true">✦</span>
+            </button>
+
+            <p class="album-cover__hint">沿着粉色星光，翻开我们的故事</p>
+          </div>
+        </div>
+
+        <div class="album-controls" id="albumControls">
+          <button class="album-nav" id="albumPrev" type="button">
+            <span aria-hidden="true">←</span>
+            <span>上一页</span>
+          </button>
+          <div class="album-progress" aria-live="polite">
+            <span id="albumPageNow">封面</span>
+            <span class="album-progress__line" aria-hidden="true"></span>
+            <span id="albumPageTotal">07</span>
+          </div>
+          <button class="album-nav album-nav--next" id="albumNext" type="button">
+            <span>下一页</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="album-guide" id="albumGuide" aria-hidden="true">
+        <p class="album-guide__caption" id="albumGuideCaption"></p>
+        <svg class="album-guide__svg" id="albumGuideSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="albumGuideGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd2e9" />
+              <stop offset=".48" stop-color="#ff8fce" />
+              <stop offset="1" stop-color="#ffd9b0" />
+            </linearGradient>
+            <mask id="albumGuideMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <path id="albumGuideMaskPath" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+            </mask>
+          </defs>
+          <g mask="url(#albumGuideMask)">
+            <path class="album-guide__path album-guide__path--glow" id="albumGuideGlow" fill="none" />
+            <path class="album-guide__path album-guide__path--line" id="albumGuidePath" fill="none" />
+          </g>
+        </svg>
+        <div class="album-guide__stars" id="albumGuideStars"></div>
+        <span class="album-guide__end" id="albumGuideEnd">✦</span>
+      </div>
+    </section>
+
+    <!-- ================= 第四幕：小星的圣诞寻礼 ================= -->
+    <section class="scene scene--game" id="gameScene" aria-hidden="true" aria-labelledby="gameTitle">
+      <div class="game-shell" id="gameShell" tabindex="-1">
+        <div class="game-locations" id="gameLocations">
+          <section class="game-location game-location--bedroom is-active" data-location="bedroom" aria-label="卧室场景">
+            <div class="game-location__photo" aria-hidden="true"></div>
+            <div class="game-location__shade" aria-hidden="true"></div>
+            <div class="game-location__floor" aria-hidden="true"></div>
+            <div class="game-spots" data-spots></div>
+            <div class="game-story-layer" data-story-layer></div>
+            <div class="game-exits" data-exits></div>
+            <p class="game-location__stamp" aria-hidden="true">01 / 卧室 · 圣诞夜</p>
+          </section>
+
+          <section class="game-location game-location--living" data-location="living" aria-label="客厅场景">
+            <div class="game-location__photo" aria-hidden="true"></div>
+            <div class="game-location__shade" aria-hidden="true"></div>
+            <div class="game-location__floor" aria-hidden="true"></div>
+            <div class="game-spots" data-spots></div>
+            <div class="game-story-layer" data-story-layer></div>
+            <div class="game-exits" data-exits></div>
+            <p class="game-location__stamp" aria-hidden="true">02 / 客厅 · 壁炉旁</p>
+          </section>
+
+          <section class="game-location game-location--balcony" data-location="balcony" aria-label="阳台场景">
+            <div class="game-location__photo" aria-hidden="true"></div>
+            <div class="game-location__shade" aria-hidden="true"></div>
+            <div class="game-location__floor" aria-hidden="true"></div>
+            <div class="game-spots" data-spots></div>
+            <div class="game-story-layer" data-story-layer></div>
+            <div class="game-exits" data-exits></div>
+            <p class="game-location__stamp" aria-hidden="true">03 / 阳台 · 城市夜景</p>
+          </section>
+
+          <section class="game-location game-location--beach" data-location="beach" aria-label="海边场景">
+            <div class="game-location__photo" aria-hidden="true"></div>
+            <div class="game-location__shade" aria-hidden="true"></div>
+            <div class="game-location__floor" aria-hidden="true"></div>
+            <div class="game-spots" data-spots></div>
+            <div class="game-story-layer" data-story-layer></div>
+            <div class="game-exits" data-exits></div>
+            <p class="game-location__stamp" aria-hidden="true">04 / 落日海边</p>
+          </section>
+        </div>
+
+        <div class="game-atmosphere" id="gameAtmosphere" aria-hidden="true"></div>
+
+        <div class="game-character" id="gameCharacter" aria-hidden="true">
+          <span class="game-character__aura"></span>
+          <span class="game-character__shadow"></span>
+          <span class="game-character__chatter">♥</span>
+          <span class="game-character__bob">
+            <img class="game-character__img" id="gameCharacterImg" src="game/xiaoxing-front.png" alt="" draggable="false" />
+          </span>
+        </div>
+
+        <div class="game-guide" id="gameGuide" aria-hidden="true">
+          <svg class="game-guide__svg" id="gameGuideSvg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gameGuideGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd8eb" />
+                <stop offset=".5" stop-color="#ff8fcf" />
+                <stop offset="1" stop-color="#ffe4b4" />
+              </linearGradient>
+            </defs>
+            <path class="game-guide__path game-guide__path--glow" id="gameGuideGlow" fill="none" />
+            <path class="game-guide__path game-guide__path--line" id="gameGuidePath" fill="none" />
+          </svg>
+          <div class="game-guide__stars" id="gameGuideStars"></div>
+          <p class="game-guide__caption" id="gameGuideCaption"></p>
+          <span class="game-guide__end" id="gameGuideEnd">✦</span>
+        </div>
+
+        <header class="game-header">
+          <div class="game-header__brand">
+            <p class="game-header__kicker">MERRY CHRISTMAS · A LITTLE QUEST</p>
+            <h2 id="gameTitle">小星的圣诞寻礼</h2>
+          </div>
+
+          <div class="game-location-tabs" id="gameLocationTabs" aria-label="地点进度">
+            <span class="game-tab is-current" data-tab="bedroom">卧室 <b>0 / 2</b></span>
+            <span class="game-tab" data-tab="living">客厅 <b>0 / 1</b></span>
+            <span class="game-tab" data-tab="balcony">阳台 <b>彩蛋</b></span>
+            <span class="game-tab" data-tab="beach">海边 <b>0 / 1</b></span>
+          </div>
+
+          <div class="game-header__right">
+            <p class="game-count"><span>礼物</span><strong id="gameFoundCount">0</strong><em>/ 4</em></p>
+            <button class="game-close" id="gameClose" type="button">← 回到圣诞树</button>
+          </div>
+        </header>
+
+        <div class="game-bottom">
+          <div class="game-bottom__prompt-wrap">
+            <p class="game-prompt" id="gamePrompt">在房间里走走，靠近发光的地方看看。</p>
+            <p class="game-controls">
+              <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
+              <span><kbd>E</kbd> 互动</span>
+              <span>点击地面也可移动</span>
+            </p>
+          </div>
+          <button class="game-hint" id="gameHint" type="button"><span>✦</span> 星光指引</button>
+          <button class="game-notebook-btn" id="gameNotebookBtn" type="button" data-sfx="page"><span>✎</span> 记事本</button>
+        </div>
+
+        <div class="game-toast" id="gameToast" role="status"></div>
+
+        <div class="game-intro is-visible" id="gameIntro">
+          <div class="game-intro__veil"></div>
+          <div class="game-intro__fx" id="gameIntroFx" aria-hidden="true"></div>
+          <p class="game-intro__ghost" aria-hidden="true">MERRY<br />CHRISTMAS</p>
+          <div class="game-intro__content">
+            <p class="game-intro__kicker">FOR 一雨落 · A LITTLE CHRISTMAS QUEST</p>
+            <h2>小星的<br /><em>圣诞寻礼</em></h2>
+            <p class="game-intro__copy">今夜，小星把四件礼物藏进了三个房间。<br />阳台上，还有一只琳喵喵在等彩蛋。</p>
+            <p class="game-intro__note">靠近会发光的礼物，小星会替你拆开它；床、沙发和阳台也都可以互动。</p>
+            <div class="game-intro__map" aria-hidden="true">
+              <span>卧室 <b>2</b></span>
+              <i>✦</i>
+              <span>客厅 <b>1</b></span>
+              <i>✦</i>
+              <span>阳台 <b>彩蛋</b></span>
+              <i>✦</i>
+              <span>海边 <b>1</b></span>
+            </div>
+            <button class="game-start" id="gameStart" type="button"><span>✦</span> 开始寻找 <span>✦</span></button>
+            <p class="game-intro__tip">WASD / 方向键移动 · E 互动 · 手机点地面移动</p>
+          </div>
+          <div class="game-intro__char" aria-hidden="true">
+            <span class="game-intro__aura"></span>
+            <span class="game-intro__beam"></span>
+            <span class="game-intro__ring"></span>
+            <img src="game/xiaoxing-front.png" alt="" draggable="false" />
+            <span class="game-intro__orbit game-intro__orbit--one">✦</span>
+            <span class="game-intro__orbit game-intro__orbit--two">♥</span>
+            <span class="game-intro__orbit game-intro__orbit--three">✦</span>
+            <span class="game-intro__speech">一起去找礼物吧 <span>♥</span></span>
+            <span class="game-intro__name">小星 <i>· 寻礼人</i></span>
+          </div>
+          <button class="game-intro__back" id="gameIntroBack" type="button">← 回到圣诞树</button>
+        </div>
+
+        <div class="game-modal" id="gameGiftModal" aria-hidden="true">
+          <div class="game-modal__backdrop" data-gift-close></div>
+          <div class="game-gift-modal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+            <button class="game-gift-modal__close" id="giftModalClose" type="button" aria-label="关闭礼物">×</button>
+            <p class="game-gift-modal__eyebrow" id="giftModalEyebrow">STAR GIFT · 01</p>
+            <div class="game-gift-modal__photo">
+              <img id="giftModalImage" src="" alt="" />
+            </div>
+            <div class="game-gift-modal__story">
+              <p class="game-gift-modal__where" id="giftModalWhere"></p>
+              <h3 id="giftModalTitle">礼物</h3>
+              <p class="game-gift-modal__copy" id="giftModalCopy"></p>
+              <button class="game-gift-modal__collect" id="giftModalButton" type="button">收下这份心意</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-complete" id="gameComplete" aria-hidden="true">
+          <div class="game-complete__veil"></div>
+          <div class="game-complete__card">
+            <p class="game-complete__kicker">FOUR LITTLE GIFTS · ONE BIG LOVE</p>
+            <h2>四件礼物，<br /><em>都找到啦。</em></h2>
+            <p class="game-complete__copy">从卧室到客厅，再到海边，<br />小星把想给你的心意，藏在了每一颗星星里。</p>
+            <div class="game-complete__grid" id="gameCompleteGrid"></div>
+            <p class="game-complete__note">藏起来的是礼物，想给你的是往后每一个有我的节日。<br />接下来，还有一卷只属于我们的胶片。</p>
+            <div class="game-complete__actions">
+              <button class="game-btn game-btn--ghost" id="gameCompleteStay" type="button">再逛一会儿</button>
+              <button class="game-btn game-btn--primary" id="gameCompleteReturn" type="button" data-sfx="film">继续放映 · 我们的故事</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-lock" id="gameLock" aria-hidden="true">
+          <div class="game-lock__backdrop" data-lock-close></div>
+          <div class="game-lock__card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+            <button class="game-lock__close" id="lockClose" type="button" aria-label="关闭星锁">×</button>
+            <p class="game-lock__eyebrow">STAR LOCK · <span id="lockSceneName">卧室</span></p>
+            <h3 id="lockTitle">卧室星锁</h3>
+            <p class="game-lock__copy" id="lockCopy">三枚星光碎片，拼出一串只属于这里的密码。</p>
+            <p class="game-lock__clue" id="lockClue" role="status"></p>
+            <div class="game-lock__slots" id="lockSlots" aria-label="已输入的密码">
+              <span>·</span><span>·</span><span>·</span>
+            </div>
+            <div class="game-lock__keys" id="lockKeys">
+              <button class="game-lock__key" type="button" data-lock-key="1">1</button>
+              <button class="game-lock__key" type="button" data-lock-key="2">2</button>
+              <button class="game-lock__key" type="button" data-lock-key="3">3</button>
+              <button class="game-lock__key" type="button" data-lock-key="4">4</button>
+              <button class="game-lock__key" type="button" data-lock-key="5">5</button>
+              <button class="game-lock__key" type="button" data-lock-key="6">6</button>
+              <button class="game-lock__key" type="button" data-lock-key="7">7</button>
+              <button class="game-lock__key" type="button" data-lock-key="8">8</button>
+              <button class="game-lock__key" type="button" data-lock-key="9">9</button>
+              <button class="game-lock__key game-lock__key--ghost" type="button" data-lock-back aria-label="删除一位">⌫</button>
+              <button class="game-lock__key" type="button" data-lock-key="0">0</button>
+              <span class="game-lock__key game-lock__key--deco" aria-hidden="true">✦</span>
+            </div>
+            <div class="game-lock__actions">
+              <button class="game-lock__clear" id="lockClear" type="button" data-sfx="clear">清空</button>
+              <button class="game-lock__submit" id="lockSubmit" type="button" data-sfx="key">打开宝箱</button>
+            </div>
+            <p class="game-lock__feedback" id="lockFeedback" role="status"></p>
+          </div>
+        </div>
+
+        <div class="game-notebook" id="gameNotebook" aria-hidden="true">
+          <div class="game-notebook__backdrop" data-notebook-close></div>
+          <div class="game-notebook__card" role="dialog" aria-modal="true" aria-labelledby="notebookTitle">
+            <button class="game-notebook__close" id="notebookClose" type="button" aria-label="关闭记事本" data-sfx="back">×</button>
+            <p class="game-notebook__eyebrow">STAR NOTES · 星光记事本</p>
+            <h3 id="notebookTitle">我的密码碎片</h3>
+            <p class="game-notebook__copy">小星找到的数字会自动记在这里。密码顺序从左到右。</p>
+            <div class="game-notebook__list" id="notebookList"></div>
+            <button class="game-notebook__done" id="notebookDone" type="button" data-sfx="back">收好记事本</button>
+          </div>
+        </div>
+
+        <div class="game-transition" id="gameTransition" aria-hidden="true">
+          <div class="game-transition__glow"></div>
+          <span class="game-transition__star">✦</span>
+          <p class="game-transition__label" id="gameTransitionLabel">前往 · 客厅</p>
+          <span class="game-transition__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 场景互动 · 聊天 / 拍立得 / 美食相册 / 阳台彩蛋 ================= -->
+    <section class="story-layer" id="storyLayer" aria-hidden="true">
+      <div class="story-layer__backdrop" data-story-close></div>
+      <div class="story-shell" id="storyShell">
+        <button class="story-close" id="storyClose" type="button" aria-label="关闭互动">×</button>
+        <div class="story-view" id="storyView"></div>
+      </div>
+    </section>
+
+    <!-- ================= 第五幕：我们的故事胶片 ================= -->
+    <section class="scene scene--film" id="filmScene" aria-hidden="true" aria-labelledby="filmTitle">
+      <div class="film-leak film-leak--one" aria-hidden="true"></div>
+      <div class="film-leak film-leak--two" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="film-snow" id="filmSnow" aria-hidden="true"></div>
+      <div class="film-burst" aria-hidden="true"></div>
+
+      <header class="film-header">
+        <div>
+          <p class="film-header__kicker">THE LAST ROLL · 2026</p>
+          <p class="film-header__sub">27 FRAMES · ONE STORY</p>
+        </div>
+        <p class="film-header__count"><span id="filmCounter">01</span> <i>/ 27</i></p>
+      </header>
+
+      <button class="film-close" id="filmClose" type="button" aria-label="关闭胶片结尾">×</button>
+
+      <div class="film-stage" aria-hidden="true">
+        <div class="film-reel">
+          <div class="film-track" id="filmTrack"></div>
+        </div>
+      </div>
+
+      <div class="film-copy">
+        <p class="film-copy__kicker">GAME OVER · OUR STORY CONTINUES</p>
+        <h2 id="filmTitle">游戏结束<br /><em>但我们的故事还会继续</em></h2>
+        <p class="film-copy__body">四件礼物会拆完，胶片会放完，<br />但我对你的喜欢没有片尾。</p>
+        <p class="film-copy__to-be">TO BE CONTINUED · 下一卷，仍然是你</p>
+        <div class="film-actions">
+          <button class="film-btn film-btn--ghost" id="filmReplay" type="button"><span>↺</span> 再看一遍</button>
+          <button class="film-btn film-btn--primary" id="filmReturn" type="button"><span>✦</span> 回到圣诞树</button>
+        </div>
+      </div>
+
+      <p class="film-signature">FOR 一雨落 · WITH ALL MY LOVE</p>
+
+      <div class="film-curtain film-curtain--top" aria-hidden="true"></div>
+      <div class="film-curtain film-curtain--bottom" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <div class="transition-flash" id="transitionFlash" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript">请开启 JavaScript，圣诞树上的星星才会亮起来。</div>
+  </noscript>
+
+  <audio id="gameBgm" src="game/bgm.mp3" preload="auto" loop autoplay></audio>
+
+  <script src="ui.js?v=24"></script>
+  <script src="script.js?v=24"></script>
+  <script src="album.js?v=24"></script>
+  <script src="game.js?v=24"></script>
+  <script src="story.js?v=24"></script>
+  <script src="film.js?v=24"></script>
+</body>
+</html>

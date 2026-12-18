@@ -1,0 +1,790 @@
+/* =========================================================
+   可读性增强：游戏 HUD / 谜题 / 结尾文字放大
+   ========================================================= */
+
+.game-header__kicker {
+  font-size: 8px;
+}
+
+.game-header h2 {
+  font-size: clamp(22px, 2.1vw, 30px);
+}
+
+.game-tab {
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 10.5px;
+}
+
+.game-tab b {
+  font-size: 9px;
+}
+
+.game-count {
+  gap: 6px;
+  font-size: 9px;
+}
+
+.game-count strong {
+  font-size: 28px;
+}
+
+.game-count em {
+  font-size: 10px;
+}
+
+.game-close,
+.game-intro__back {
+  padding: 10px 14px;
+  font-size: 9.5px;
+}
+
+.game-location__stamp {
+  font-size: 9px;
+}
+
+.game-chest {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.game-chest__label {
+  padding: 5px 9px;
+  font-size: 8.5px;
+}
+
+.game-clue {
+  width: 50px;
+  height: 50px;
+}
+
+.game-clue__glyph {
+  font-size: 20px;
+}
+
+.game-clue__label {
+  padding: 4px 7px;
+  font-size: 7.5px;
+}
+
+.game-gift__label {
+  padding: 6px 10px;
+  font-size: 9.5px;
+}
+
+.game-exit__label {
+  padding: 5px 9px;
+  font-size: 9px;
+}
+
+.game-prompt {
+  min-height: 36px;
+  padding: 10px 18px;
+  font-size: 12.5px;
+}
+
+.game-controls {
+  font-size: 9px;
+}
+
+.game-controls kbd {
+  font-size: 8px;
+}
+
+.game-hint {
+  padding: 11px 16px;
+  font-size: 10.5px;
+}
+
+.game-hint span {
+  font-size: 12px;
+}
+
+.game-toast {
+  padding: 10px 18px;
+  font-size: 11.5px;
+}
+
+.game-intro__kicker {
+  font-size: 8px;
+}
+
+.game-intro__copy {
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+.game-intro__note {
+  font-size: clamp(9.5px, 0.88vw, 11px);
+}
+
+.game-intro__map {
+  font-size: 10.5px;
+}
+
+.game-intro__map b {
+  font-size: 12px;
+}
+
+.game-start {
+  padding: 12px 24px;
+  font-size: 11.5px;
+}
+
+.game-intro__tip {
+  font-size: 8.5px;
+}
+
+.game-gift-modal__eyebrow {
+  font-size: 8px;
+}
+
+.game-gift-modal__where {
+  font-size: 10px;
+}
+
+.game-gift-modal__copy {
+  font-size: 12.5px;
+}
+
+.game-gift-modal__collect {
+  font-size: 10.5px;
+}
+
+.game-gift-modal__close {
+  font-size: 22px;
+}
+
+.game-complete__kicker {
+  font-size: 8px;
+}
+
+.game-complete__copy,
+.game-complete__note {
+  font-size: 11px;
+}
+
+.game-complete__thumb span {
+  font-size: 8px;
+}
+
+.game-complete__actions {
+  gap: 12px;
+}
+
+.game-complete__actions .game-btn {
+  padding: 11px 20px;
+  font-size: 10.5px;
+}
+
+.game-lock__card {
+  width: min(440px, 92vw);
+  padding: 30px 32px 24px;
+}
+
+.game-lock__eyebrow {
+  font-size: 8.5px;
+}
+
+.game-lock__card h3 {
+  font-size: 34px;
+}
+
+.game-lock__copy {
+  font-size: 12px;
+}
+
+.game-lock__clue {
+  font-size: 10px;
+}
+
+.game-lock__slots span {
+  width: 54px;
+  height: 60px;
+  font-size: 32px;
+}
+
+.game-lock__key {
+  min-height: 46px;
+  font-size: 21px;
+}
+
+.game-lock__key--ghost {
+  font-size: 18px;
+}
+
+.game-lock__clear,
+.game-lock__submit {
+  padding: 11px 16px;
+  font-size: 10px;
+}
+
+.game-lock__feedback {
+  font-size: 9.5px;
+}
+
+.film-header__kicker {
+  font-size: 8.5px;
+}
+
+.film-header__sub {
+  font-size: 7.5px;
+}
+
+.film-header__count {
+  font-size: 15px;
+}
+
+.film-header__count i {
+  font-size: 9px;
+}
+
+.film-copy__kicker {
+  font-size: 8px;
+}
+
+.film-copy__body {
+  font-size: 13px;
+}
+
+.film-copy__to-be {
+  font-size: 8px;
+}
+
+.film-btn {
+  padding: 10px 20px;
+  font-size: 10.5px;
+}
+
+.film-btn span {
+  font-size: 10px;
+}
+
+.film-close {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+}
+
+@media (max-width: 760px) {
+  .game-header h2 {
+    font-size: 21px;
+  }
+
+  .game-tab {
+    padding: 6px 9px;
+    font-size: 9.5px;
+  }
+
+  .game-tab b {
+    font-size: 8px;
+  }
+
+  .game-count {
+    font-size: 8px;
+  }
+
+  .game-count strong {
+    font-size: 24px;
+  }
+
+  .game-count em {
+    font-size: 9px;
+  }
+
+  .game-close {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .game-close::before {
+    font-size: 18px;
+  }
+
+  .game-location__stamp {
+    bottom: 92px;
+    font-size: 8px;
+  }
+
+  .game-chest {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .game-chest__label {
+    padding: 4px 7px;
+    font-size: 7.5px;
+  }
+
+  .game-clue {
+    width: 42px;
+    height: 42px;
+  }
+
+  .game-clue__glyph {
+    font-size: 17px;
+  }
+
+  .game-clue__label {
+    padding: 3px 6px;
+    font-size: 6.5px;
+  }
+
+  .game-gift__label {
+    font-size: 8.5px;
+  }
+
+  .game-exit__label {
+    font-size: 8px;
+  }
+
+  .game-prompt {
+    min-height: 33px;
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .game-controls {
+    display: none;
+    font-size: 9px;
+  }
+
+  .game-controls kbd {
+    font-size: 7.5px;
+  }
+
+  .game-hint {
+    padding: 9px 13px;
+    font-size: 10.5px;
+  }
+
+  .game-hint span {
+    font-size: 11px;
+  }
+
+  .game-toast {
+    max-width: 90vw;
+    font-size: 10px;
+  }
+
+  .game-intro__copy {
+    font-size: 11px;
+  }
+
+  .game-intro__note {
+    font-size: 9px;
+  }
+
+  .game-intro__map {
+    font-size: 8.5px;
+  }
+
+  .game-intro__map b {
+    font-size: 10px;
+  }
+
+  .game-start {
+    padding: 9px 18px;
+    font-size: 9.5px;
+  }
+
+  .game-intro__tip {
+    font-size: 7.5px;
+  }
+
+  .game-notebook-btn {
+    padding: 9px 12px;
+    font-size: 10.5px;
+  }
+
+  .game-toast {
+    font-size: 11px;
+  }
+
+  .game-gift-modal__eyebrow {
+    font-size: 7px;
+  }
+
+  .game-gift-modal__where {
+    font-size: 8.5px;
+  }
+
+  .game-gift-modal__copy {
+    font-size: 10px;
+  }
+
+  .game-gift-modal__collect {
+    font-size: 9px;
+  }
+
+  .game-complete__kicker {
+    font-size: 6.5px;
+  }
+
+  .game-complete__copy,
+  .game-complete__note {
+    font-size: 9.5px;
+  }
+
+  .game-complete__actions .game-btn {
+    padding: 9px 15px;
+    font-size: 9px;
+  }
+
+  .game-lock__card {
+    width: min(370px, 93vw);
+    padding: 24px 22px 19px;
+  }
+
+  .game-lock__eyebrow {
+    font-size: 7px;
+  }
+
+  .game-lock__card h3 {
+    font-size: 28px;
+  }
+
+  .game-lock__copy {
+    font-size: 10.5px;
+  }
+
+  .game-lock__clue {
+    font-size: 9px;
+  }
+
+  .game-lock__slots span {
+    width: 46px;
+    height: 52px;
+    font-size: 27px;
+  }
+
+  .game-lock__key {
+    min-height: 40px;
+    font-size: 18px;
+  }
+
+  .game-lock__clear,
+  .game-lock__submit {
+    padding: 9px 13px;
+    font-size: 9px;
+  }
+
+  .game-lock__feedback {
+    font-size: 8.5px;
+  }
+
+  .film-header__kicker {
+    font-size: 7.5px;
+  }
+
+  .film-header__sub {
+    display: none;
+  }
+
+  .film-header__count {
+    font-size: 13px;
+  }
+
+  .film-copy__kicker {
+    font-size: 7px;
+  }
+
+  .film-copy__body {
+    font-size: 10px;
+  }
+
+  .film-copy__to-be {
+    font-size: 7px;
+  }
+
+  .film-btn {
+    padding: 9px 16px;
+    font-size: 9.5px;
+  }
+
+  .film-close {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+/* Wider desktop screens: keep the game legible at 1920px and above. */
+@media (min-width: 761px) {
+  .game-header__kicker {
+    font-size: 9.5px;
+  }
+
+  .game-header h2 {
+    font-size: clamp(26px, 2.3vw, 40px);
+  }
+
+  .game-tab {
+    padding: 8px 14px;
+    font-size: clamp(11px, 0.8vw, 15px);
+  }
+
+  .game-tab b {
+    font-size: clamp(9px, 0.65vw, 12px);
+  }
+
+  .game-count {
+    font-size: clamp(9.5px, 0.65vw, 12px);
+  }
+
+  .game-count strong {
+    font-size: clamp(28px, 1.9vw, 38px);
+  }
+
+  .game-count em {
+    font-size: clamp(10px, 0.7vw, 12px);
+  }
+
+  .game-close,
+  .game-intro__back {
+    padding: 11px 16px;
+    font-size: 11px;
+  }
+
+  .game-location__stamp {
+    font-size: 10.5px;
+  }
+
+  .game-prompt {
+    min-height: 40px;
+    padding: 11px 20px;
+    font-size: clamp(13px, 0.9vw, 17px);
+  }
+
+  .game-controls {
+    font-size: clamp(9.5px, 0.62vw, 11.5px);
+  }
+
+  .game-controls kbd {
+    font-size: clamp(8px, 0.55vw, 10px);
+  }
+
+  .game-hint {
+    padding: 12px 18px;
+    font-size: clamp(10.5px, 0.82vw, 14px);
+  }
+
+  .game-hint span {
+    font-size: clamp(12px, 0.9vw, 16px);
+  }
+
+  .game-toast {
+    padding: 11px 20px;
+    font-size: clamp(11.5px, 0.8vw, 15px);
+  }
+
+  .game-notebook-btn {
+    padding: 11px 16px;
+    font-size: 11.5px;
+  }
+
+  .game-notebook-btn span {
+    font-size: 14px;
+  }
+
+  .game-chest__label {
+    font-size: 9.5px;
+  }
+
+  .game-clue__label {
+    font-size: 8.5px;
+  }
+
+  .game-gift__label {
+    font-size: 11px;
+  }
+
+  .game-exit__label {
+    font-size: 10.5px;
+  }
+
+  .game-intro__copy {
+    font-size: 16px;
+  }
+
+  .game-intro__note {
+    font-size: 11px;
+  }
+
+  .game-intro__map {
+    font-size: 12px;
+  }
+
+  .game-intro__map b {
+    font-size: 14px;
+  }
+
+  .game-start {
+    padding: 13px 27px;
+    font-size: 12.5px;
+  }
+
+  .game-intro__tip {
+    font-size: 9.5px;
+  }
+
+  .game-lock__card {
+    width: min(470px, 92vw);
+    padding: 33px 36px 26px;
+  }
+
+  .game-lock__eyebrow {
+    font-size: 9.5px;
+  }
+
+  .game-lock__card h3 {
+    font-size: 38px;
+  }
+
+  .game-lock__copy {
+    font-size: 14px;
+  }
+
+  .game-lock__clue {
+    font-size: 12px;
+  }
+
+  .game-lock__slots span {
+    width: 60px;
+    height: 67px;
+    font-size: 36px;
+  }
+
+  .game-lock__key {
+    min-height: 51px;
+    font-size: 23px;
+  }
+
+  .game-lock__key--ghost {
+    font-size: 20px;
+  }
+
+  .game-lock__clear,
+  .game-lock__submit {
+    padding: 12px 18px;
+    font-size: 11.5px;
+  }
+
+  .game-lock__feedback {
+    font-size: 11px;
+  }
+
+  .game-notebook__card {
+    width: min(500px, 92vw);
+    padding: 31px 34px 24px;
+  }
+
+  .game-notebook__eyebrow {
+    font-size: 9px;
+  }
+
+  .game-notebook__card h3 {
+    font-size: 34px;
+  }
+
+  .game-notebook__copy {
+    font-size: 12.5px;
+  }
+
+  .game-notebook__head strong {
+    font-size: 16px;
+  }
+
+  .game-notebook__head em {
+    font-size: 10px;
+  }
+
+  .game-notebook__slots span {
+    width: 45px;
+    height: 49px;
+    font-size: 25px;
+  }
+
+  .game-notebook__done {
+    padding: 10px 17px;
+    font-size: 10.5px;
+  }
+
+  .game-gift-modal__eyebrow {
+    font-size: 9px;
+  }
+
+  .game-gift-modal__where {
+    font-size: 11.5px;
+  }
+
+  .game-gift-modal__copy {
+    font-size: 14px;
+  }
+
+  .game-gift-modal__collect {
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+
+  .game-complete__kicker {
+    font-size: 9px;
+  }
+
+  .game-complete__copy,
+  .game-complete__note {
+    font-size: 13px;
+  }
+
+  .game-complete__thumb span {
+    font-size: 9px;
+  }
+
+  .game-complete__actions .game-btn {
+    padding: 12px 22px;
+    font-size: 12px;
+  }
+
+  .film-header__kicker {
+    font-size: 9.5px;
+  }
+
+  .film-header__sub {
+    font-size: 8.5px;
+  }
+
+  .film-header__count {
+    font-size: 17px;
+  }
+
+  .film-header__count i {
+    font-size: 10px;
+  }
+
+  .film-copy__kicker {
+    font-size: 9px;
+  }
+
+  .film-copy__body {
+    font-size: 14px;
+  }
+
+  .film-copy__to-be {
+    font-size: 9px;
+  }
+
+  .film-btn {
+    padding: 11px 22px;
+    font-size: 12px;
+  }
+
+  .film-btn span {
+    font-size: 11px;
+  }
+
+  .film-close {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+}

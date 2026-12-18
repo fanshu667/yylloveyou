@@ -1,0 +1,99 @@
+/* =========================================================
+   全局：点击音效的涟漪 / 互动反馈
+   ========================================================= */
+
+.ui-ripple-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ui-ripple {
+  --ripple-color: #ffd2e9;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1px solid var(--ripple-color);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--ripple-color) 45%, transparent),
+    0 0 34px color-mix(in srgb, var(--ripple-color) 16%, transparent);
+  animation: uiRippleRing 0.72s cubic-bezier(0.16, 0.82, 0.26, 1) forwards;
+}
+
+.ui-ripple::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--ripple-color);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: uiRippleEcho 0.82s 0.05s cubic-bezier(0.16, 0.82, 0.26, 1) forwards;
+}
+
+.ui-ripple::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--ripple-color);
+  font-size: 7px;
+  line-height: 1;
+  text-shadow: 0 0 7px var(--ripple-color);
+  transform: translate(-50%, -50%);
+  animation: uiRippleStar 0.48s ease-out forwards;
+}
+
+.ui-ripple--page {
+  border-style: dashed;
+}
+
+.ui-ripple--back {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+}
+
+.ui-ripple--back::after {
+  content: "·";
+  font-size: 17px;
+}
+
+.ui-ripple--error {
+  border-color: #ff8c9d;
+  box-shadow: 0 0 22px rgba(255, 91, 120, 0.3);
+}
+
+@keyframes uiRippleRing {
+  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.2); }
+  58% { opacity: 0.38; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+
+@keyframes uiRippleEcho {
+  0% { opacity: 0; transform: scale(0.4); }
+  22% { opacity: 0.42; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+@keyframes uiRippleStar {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ripple,
+  .ui-ripple::before,
+  .ui-ripple::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

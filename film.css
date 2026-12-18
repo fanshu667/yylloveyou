@@ -1,0 +1,740 @@
+/* =========================================================
+   第五幕：我们的故事 · 胶片结尾
+   ========================================================= */
+
+.memory-star--film {
+  --size: clamp(40px, 3.8vw, 56px);
+  z-index: 3;
+}
+
+.memory-star--film .memory-star__shape {
+  background: radial-gradient(circle at 42% 32%, #fffdf5 0 9%, #ffe7c1 23%, #ffc58b 52%, #ff9dca 100%);
+  filter:
+    drop-shadow(0 0 8px rgba(255, 228, 173, 0.9))
+    drop-shadow(0 0 22px rgba(255, 154, 198, 0.5));
+}
+
+.memory-star--film .memory-star__ring {
+  inset: -12%;
+  border-color: rgba(255, 222, 172, 0.48);
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+.memory-star--film .memory-star__hint {
+  color: #ffe7bd;
+  border-color: rgba(255, 210, 160, 0.42);
+  background: rgba(20, 9, 10, 0.66);
+}
+
+.memory-star--film::before,
+.memory-star--film::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 177, 0.66) 30%, rgba(255, 198, 155, 0.92) 50%, rgba(255, 231, 177, 0.66) 70%, transparent);
+}
+
+/* ---------- 胶片场景 ---------- */
+
+.scene--film {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+  background: #030207;
+  pointer-events: none;
+  transition: opacity 0.65s ease, visibility 0.65s;
+}
+
+.scene--film:not(.is-active),
+.scene--film:not(.is-active) * {
+  pointer-events: none !important;
+}
+
+.scene--film.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scene--film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(76, 28, 47, 0.42), transparent 57%),
+    radial-gradient(ellipse at 50% 108%, rgba(16, 9, 13, 0.85), transparent 60%),
+    linear-gradient(180deg, #030207 0%, #08050a 46%, #020104 100%);
+}
+
+.film-leak {
+  position: absolute;
+  z-index: 1;
+  width: 54vw;
+  height: 36vw;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(48px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  animation: filmLeak 14s ease-in-out infinite alternate;
+}
+
+.film-leak--one {
+  top: -16%;
+  left: -20%;
+  background: radial-gradient(ellipse, rgba(255, 154, 187, 0.23), rgba(255, 113, 155, 0.04) 45%, transparent 70%);
+}
+
+.film-leak--two {
+  right: -18%;
+  bottom: -24%;
+  background: radial-gradient(ellipse, rgba(255, 195, 125, 0.17), rgba(255, 139, 121, 0.035) 45%, transparent 70%);
+  animation-delay: -7s;
+}
+
+.film-grain {
+  position: absolute;
+  inset: -20%;
+  z-index: 18;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, rgba(255, 248, 229, 0.22) 0 1px, transparent 1px 3px),
+    repeating-radial-gradient(circle at 71% 67%, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 4px);
+  background-size: 4px 4px, 7px 7px;
+  mix-blend-mode: overlay;
+  animation: filmGrain 0.38s steps(2) infinite;
+}
+
+.film-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-snowflake {
+  position: absolute;
+  top: -8%;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: 0;
+  background: rgba(255, 248, 237, 0.82);
+  box-shadow: 0 0 7px rgba(255, 246, 231, 0.55);
+  filter: blur(var(--blur, 0.2px));
+  animation: filmSnowfall var(--dur) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.film-burst {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 25;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 247, 228, 0.82), rgba(255, 171, 198, 0.24) 22%, transparent 64%);
+  filter: blur(5px);
+  transform: translate(-50%, -50%);
+}
+
+.scene--film.is-playing .film-burst {
+  animation: filmBurst 1.15s ease-out both;
+}
+
+/* ---------- 顶部 ---------- */
+
+.film-header {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: clamp(22px, 4.5vw, 66px);
+  right: clamp(74px, 8.5vw, 118px);
+  z-index: 35;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(255, 237, 222, 0.62);
+  pointer-events: none;
+}
+
+.film-header__kicker,
+.film-header__sub {
+  margin: 0;
+  font-size: 7px;
+  line-height: 1.8;
+  letter-spacing: 0.32em;
+}
+
+.film-header__kicker {
+  color: rgba(239, 207, 150, 0.72);
+}
+
+.film-header__sub {
+  color: rgba(255, 225, 238, 0.3);
+  font-size: 6.5px;
+}
+
+.film-header__count {
+  margin: 0;
+  color: rgba(255, 232, 199, 0.68);
+  font-family: var(--serif-en);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.film-header__count i {
+  color: rgba(255, 230, 207, 0.3);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.film-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: clamp(18px, 4.5vw, 66px);
+  z-index: 40;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  color: rgba(255, 239, 224, 0.6);
+  font-family: var(--serif-en);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid rgba(239, 207, 150, 0.2);
+  border-radius: 50%;
+  background: rgba(8, 5, 10, 0.42);
+  backdrop-filter: blur(6px);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.film-close:hover,
+.film-close:focus-visible {
+  color: #fff1e3;
+  border-color: rgba(255, 196, 224, 0.62);
+  background: rgba(255, 126, 183, 0.1);
+  outline: none;
+}
+
+/* ---------- 胶片 ---------- */
+
+.film-stage {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 46vh;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.film-reel {
+  position: absolute;
+  top: 50%;
+  left: -10vw;
+  width: 120vw;
+  height: clamp(250px, 31vh, 340px);
+  overflow: hidden;
+  background: #070509;
+  border-top: 2px solid rgba(255, 226, 170, 0.16);
+  border-bottom: 2px solid rgba(255, 226, 170, 0.13);
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.65),
+    0 0 90px rgba(255, 138, 183, 0.05);
+  transform: translateY(-50%) rotate(-2.4deg);
+}
+
+.film-reel::before,
+.film-reel::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  z-index: 4;
+  width: 12px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff0d6, rgba(255, 238, 208, 0.42));
+  opacity: 0.55;
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 7px, transparent 7px 20px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 7px, transparent 7px 20px);
+}
+
+.film-reel::before { left: 8px; }
+.film-reel::after { right: 8px; }
+
+.film-reel::after {
+  box-shadow: 0 0 80px rgba(255, 202, 149, 0.2);
+}
+
+.film-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.film-frame {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(125px, 11.3vw, 195px);
+  height: 100%;
+  margin: 0;
+  padding: 17px 8px 27px;
+  background: #09070b;
+  border-right: 1px solid rgba(255, 223, 179, 0.14);
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 50%;
+}
+
+.scene--film.is-playing .film-frame {
+  animation: filmFrameSway var(--sway-dur, 5.8s) var(--sway-delay, 0s) ease-in-out infinite alternate;
+}
+
+.film-frame::before,
+.film-frame::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  left: 7px;
+  z-index: 2;
+  height: 7px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 240, 211, 0.7) 0 5px,
+    transparent 5px 15px
+  );
+  opacity: 0.62;
+}
+
+.film-frame::before { top: 5px; }
+.film-frame::after { bottom: 7px; }
+
+.film-frame__photo {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 44px);
+  overflow: hidden;
+  background: #141018;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.film-frame__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 231, 192, 0.12), transparent 22% 78%, rgba(255, 154, 191, 0.07)),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.24), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.film-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.94) contrast(1.03) brightness(0.96);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.film-frame__no {
+  display: none;
+}
+
+/* ---------- 文案 ---------- */
+
+.film-copy {
+  position: absolute;
+  right: 6vw;
+  bottom: max(28px, 5.5vh);
+  left: 6vw;
+  z-index: 15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.film-copy::before {
+  content: "";
+  position: absolute;
+  right: -6vw;
+  bottom: -5.5vh;
+  left: -6vw;
+  z-index: -1;
+  height: 155%;
+  background: linear-gradient(180deg, transparent, rgba(3, 2, 7, 0.7) 42%, rgba(3, 2, 7, 0.96));
+  pointer-events: none;
+}
+
+.film-copy__kicker {
+  margin: 0 0 12px;
+  color: rgba(239, 207, 150, 0.58);
+  font-size: 7px;
+  letter-spacing: 0.36em;
+}
+
+.film-copy h2 {
+  margin: 0;
+  color: #fff8ec;
+  font-family: var(--serif-cn);
+  font-size: clamp(34px, 4.8vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.09em;
+}
+
+.film-copy h2 em {
+  color: transparent;
+  font-style: normal;
+  background: linear-gradient(105deg, #fff8e8 0%, #ffd6e5 30%, #ff91c8 58%, #ffe0ad 82%, #fff8e8 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(255, 136, 194, 0.22));
+  animation: loveShimmer 9s linear infinite;
+}
+
+.film-copy__body {
+  margin: 18px 0 0;
+  color: rgba(255, 237, 230, 0.58);
+  font-family: var(--serif-cn);
+  font-size: clamp(9px, 0.95vw, 12px);
+  line-height: 1.95;
+  letter-spacing: 0.12em;
+}
+
+.film-copy__to-be {
+  margin: 14px 0 0;
+  color: rgba(255, 218, 180, 0.55);
+  font-size: 7px;
+  letter-spacing: 0.26em;
+}
+
+.film-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  pointer-events: auto;
+}
+
+.film-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  color: rgba(255, 239, 229, 0.74);
+  font-family: var(--serif-cn);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  border: 1px solid rgba(255, 191, 222, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 139, 194, 0.04);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+}
+
+.film-btn span {
+  color: var(--pink);
+  font-size: 9px;
+}
+
+.film-btn:hover,
+.film-btn:focus-visible {
+  color: #fff8ee;
+  border-color: rgba(255, 202, 229, 0.66);
+  background: rgba(255, 139, 194, 0.11);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.film-btn--primary {
+  color: #201016;
+  border-color: rgba(255, 226, 180, 0.7);
+  background: linear-gradient(110deg, #ffe8c3, #ffb6d8 58%, #ffd6a9);
+  box-shadow: 0 0 26px rgba(255, 138, 186, 0.18);
+}
+
+.film-btn--primary span {
+  color: #6a2b45;
+}
+
+.film-btn--primary:hover,
+.film-btn--primary:focus-visible {
+  color: #160a10;
+  background: linear-gradient(110deg, #fff3d9, #ffc3df 58%, #ffe2bd);
+}
+
+.film-signature {
+  position: absolute;
+  right: clamp(22px, 4.5vw, 66px);
+  bottom: 17px;
+  z-index: 35;
+  margin: 0;
+  color: rgba(255, 219, 183, 0.24);
+  font-size: 6px;
+  letter-spacing: 0.22em;
+}
+
+/* ---------- 入场幕布 ---------- */
+
+.film-curtain {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  height: 50.5%;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 224, 181, 0.05), transparent 18% 82%, rgba(255, 224, 181, 0.04)),
+    #030207;
+}
+
+.film-curtain--top { top: 0; }
+.film-curtain--bottom { bottom: 0; }
+
+.film-curtain::after {
+  content: "";
+  position: absolute;
+  right: 6vw;
+  left: 6vw;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, rgba(255, 238, 205, 0.26) 0 5px, transparent 5px 18px);
+  opacity: 0.36;
+}
+
+.film-curtain--top::after { bottom: 12px; }
+.film-curtain--bottom::after { top: 12px; }
+
+.scene--film.is-playing .film-curtain--top {
+  animation: filmCurtainTop 1.25s 0.12s cubic-bezier(0.22, 0.76, 0.22, 1) forwards;
+}
+
+.scene--film.is-playing .film-curtain--bottom {
+  animation: filmCurtainBottom 1.25s 0.12s cubic-bezier(0.22, 0.76, 0.22, 1) forwards;
+}
+
+.scene--film.is-playing .film-copy > * {
+  animation: filmCopyIn 0.8s var(--ease) both;
+}
+
+.scene--film.is-playing .film-copy__kicker { animation-delay: 0.7s; }
+.scene--film.is-playing .film-copy h2 { animation-delay: 0.82s; }
+.scene--film.is-playing .film-copy__body { animation-delay: 0.94s; }
+.scene--film.is-playing .film-copy__to-be { animation-delay: 1.04s; }
+.scene--film.is-playing .film-actions { animation-delay: 1.14s; }
+
+.scene--film.is-playing .film-header,
+.scene--film.is-playing .film-close,
+.scene--film.is-playing .film-signature {
+  animation: filmUiIn 0.7s 0.45s var(--ease) both;
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes filmSnowfall {
+  0% { opacity: 0; transform: translate3d(0, -8vh, 0) scale(0.65); }
+  12% { opacity: var(--opacity, 0.55); }
+  70% { opacity: var(--opacity, 0.55); }
+  100% { opacity: 0; transform: translate3d(var(--drift, 18px), 108vh, 0) scale(1.05); }
+}
+
+@keyframes filmFrameSway {
+  0% { transform: rotate(var(--tilt, 0deg)) translateY(0); }
+  100% { transform: rotate(calc(var(--tilt, 0deg) + var(--sway-tilt, 0.45deg))) translateY(-2px); }
+}
+
+@keyframes filmCurtainTop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-104%); }
+}
+
+@keyframes filmCurtainBottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(104%); }
+}
+
+@keyframes filmBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  15% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+}
+
+@keyframes filmLeak {
+  0% { opacity: 0.35; transform: translate3d(-2%, -2%, 0) scale(0.96); }
+  100% { opacity: 0.62; transform: translate3d(3%, 3%, 0) scale(1.08); }
+}
+
+@keyframes filmGrain {
+  0% { transform: translate3d(-1%, -1%, 0); }
+  50% { transform: translate3d(2%, 1%, 0); }
+  100% { transform: translate3d(-1%, 2%, 0); }
+}
+
+@keyframes filmCopyIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes filmUiIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 760px) {
+  .film-header {
+    top: max(16px, env(safe-area-inset-top));
+    right: 60px;
+    left: 20px;
+  }
+
+  .film-header__sub {
+    display: none;
+  }
+
+  .film-close {
+    top: max(12px, env(safe-area-inset-top));
+    right: 16px;
+  }
+
+  .film-stage {
+    top: 9%;
+    height: 39vh;
+  }
+
+  .film-reel {
+    left: -18vw;
+    width: 136vw;
+    height: clamp(190px, 25vh, 245px);
+    transform: translateY(-50%) rotate(-2.8deg);
+  }
+
+  .film-frame {
+    width: 116px;
+    padding: 14px 6px 22px;
+  }
+
+  .film-copy {
+    right: 20px;
+    bottom: max(20px, 4vh);
+    left: 20px;
+  }
+
+  .film-copy::before {
+    right: -20px;
+    bottom: -4vh;
+    left: -20px;
+  }
+
+  .film-copy__kicker {
+    margin-bottom: 9px;
+    font-size: 6px;
+    letter-spacing: 0.25em;
+  }
+
+  .film-copy h2 {
+    font-size: clamp(23px, 6.8vw, 34px);
+    line-height: 1.14;
+    letter-spacing: 0.035em;
+  }
+
+  .film-copy__body {
+    margin-top: 12px;
+    font-size: 8.5px;
+    line-height: 1.8;
+  }
+
+  .film-copy__to-be {
+    margin-top: 10px;
+    font-size: 5.8px;
+    letter-spacing: 0.18em;
+  }
+
+  .film-actions {
+    margin-top: 14px;
+  }
+
+  .film-btn {
+    padding: 8px 14px;
+    font-size: 8px;
+  }
+
+  .film-signature {
+    display: none;
+  }
+
+  .film-curtain::after {
+    right: 20px;
+    left: 20px;
+  }
+
+  .film-leak {
+    width: 90vw;
+    height: 70vw;
+    filter: blur(38px);
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .film-stage {
+    top: 7%;
+    height: 48vh;
+  }
+
+  .film-reel {
+    height: clamp(180px, 43vh, 230px);
+  }
+
+  .film-copy {
+    bottom: 10px;
+  }
+
+  .film-copy__kicker,
+  .film-copy__body,
+  .film-copy__to-be {
+    display: none;
+  }
+
+  .film-copy h2 {
+    font-size: 26px;
+  }
+
+  .film-actions {
+    margin-top: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene--film.is-playing .film-frame,
+  .scene--film.is-playing .film-curtain--top,
+  .scene--film.is-playing .film-curtain--bottom,
+  .scene--film.is-playing .film-burst,
+  .film-snowflake,
+  .film-leak,
+  .film-grain,
+  .film-copy h2 em {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
